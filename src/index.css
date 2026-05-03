@@ -1,0 +1,167 @@
+:root {
+  --wa-green-light: #25D366;
+  --wa-green-dark: #128C7E;
+  --wa-green-darker: #075E54;
+  --bg-color: #ECE5DD;
+  --chat-bg: #DCF8C6;
+  --white: #FFFFFF;
+  --text-main: #303030;
+  --text-light: #808080;
+  --border-radius: 12px;
+  --border-color: #ddd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.header {
+  background-color: var(--wa-green-dark);
+  color: var(--white);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header select {
+  background: var(--wa-green-darker);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+}
+
+/* Cards / Messages */
+.card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.card.chat-bubble-me {
+  background: var(--chat-bg);
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.card.chat-bubble-other {
+  background: var(--white);
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.card p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+  background-color: var(--wa-green-light);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--wa-green-dark);
+  border: 1px solid var(--wa-green-dark);
+}
+
+.btn-danger {
+  background-color: #ef4444;
+}
+
+.flex-gap {
+  display: flex;
+  gap: 10px;
+}
+
+/* Form */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+}
+
+.badge {
+  background: var(--wa-green-light);
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.status-badge {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--wa-green-dark);
+}
